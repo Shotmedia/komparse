@@ -1,0 +1,82 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Dark Theme Base */
+  --background: 220 48% 8%;   /* #0b1220 */
+  --foreground: 217 33% 96%;  /* #eaf2ff */
+
+  --card: 220 52% 12%;        /* #0f1a2f */
+  --card-foreground: 217 33% 96%;
+
+  --popover: 220 52% 12%;
+  --popover-foreground: 217 33% 96%;
+
+  --primary: 173 66% 50%;     /* #2dd4bf (Teal) */
+  --primary-foreground: 220 52% 12%;
+
+  --secondary: 213 94% 68%;   /* #60a5fa (Blue) */
+  --secondary-foreground: 220 52% 12%;
+
+  --muted: 215 27% 65%;       /* #8da2c0 */
+  --muted-foreground: 215 20% 50%;
+
+  --accent: 215 27% 20%;      /* Darker slate for hover states */
+  --accent-foreground: 210 40% 98%;
+
+  --destructive: 0 62% 30%;
+  --destructive-foreground: 210 40% 98%;
+
+  --border: 215 27% 20%;
+  --input: 215 27% 20%;
+  --ring: 173 66% 50%;
+
+  --radius: 0.75rem;
+
+  --font-display: 'Outfit', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-body);
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    @apply font-bold tracking-tight text-white;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-white/5 backdrop-blur-lg border border-white/10;
+  }
+  .glass-card {
+    @apply bg-card/80 backdrop-blur-sm border border-white/5 shadow-xl;
+  }
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: hsl(var(--background)); 
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--border)); 
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted)); 
+}
